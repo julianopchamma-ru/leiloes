@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Rotina diária: coleta + gera HTML completo
-import { spawn } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
+import { spawn, execSync } from 'node:child_process';
+import { writeFileSync, existsSync } from 'node:fs';
 
 const LOG_FILE = `log-${new Date().toISOString().split('T')[0]}.txt`;
 let log = [];
@@ -47,12 +47,38 @@ async function main() {
   logLine('');
 
   try {
+    // 0. A base pode não existir neste container (ela não fica salva entre sessões
+    // a menos que o git a guarde). Se faltar, reconstrói do zero antes de atualizar.
+    if (!existsSync('lotes_total_final.json')) {
+      logLine('lotes_total_final.json ausente neste container — reconstruindo a base...');
+      await runScript('rebuild-completo.mjs', 'Reconstrução da base');
+      logLine('');
+    }
+
     // 1. Coleta dados com extraction expandida
     await runScript('atualiza-diario-v2.mjs', 'Coleta de dados');
     logLine('');
 
     // 2. Gera HTML completo com todas as informações
     await runScript('gera-html-v2.mjs', 'Geração de HTML');
+    logLine('');
+
+    // 3. Persiste os arquivos gerados no git, para não perdê-los quando o
+    // container deste ambiente for reciclado.
+    try {
+      execSync('git add lotes_total_final.json lotes_fazenda.html', { stdio: 'pipe' });
+      const hasChanges = execSync('git diff --cached --name-only', { encoding: 'utf8' }).trim();
+      if (hasChanges) {
+        const hoje = new Date().toISOString().slice(0, 10);
+        execSync(`git commit -m "Atualização diária de leilões (${hoje})"`, { stdio: 'pipe' });
+        execSync('git push', { stdio: 'pipe' });
+        logLine('✓ lotes_total_final.json e lotes_fazenda.html commitados e enviados ao git');
+      } else {
+        logLine('Sem mudanças nos dados — nada para commitar');
+      }
+    } catch (e) {
+      logLine(`✗ Falha ao commitar/enviar para o git: ${e.message}`);
+    }
     logLine('');
 
     logLine('═══════════════════════════════════════════');
