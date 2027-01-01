@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Rotina diária: coleta + gera HTML completo
 import { spawn, execSync } from 'node:child_process';
-import { writeFileSync, existsSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 
 const LOG_FILE = `log-${new Date().toISOString().split('T')[0]}.txt`;
 let log = [];
@@ -51,14 +51,6 @@ async function main() {
   logLine('');
 
   try {
-    // 0. A base pode não existir neste container (ela não fica salva entre sessões
-    // a menos que o git a guarde). Se faltar, reconstrói do zero antes de atualizar.
-    if (!existsSync('lotes_total_final.json')) {
-      logLine('lotes_total_final.json ausente neste container — reconstruindo a base...');
-      await runScript('rebuild-completo.mjs', 'Reconstrução da base');
-      logLine('');
-    }
-
     // 1. Coleta dados com extraction expandida
     await runScript('atualiza-diario-v2.mjs', 'Coleta de dados');
     logLine('');

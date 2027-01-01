@@ -5,7 +5,7 @@ const data = JSON.parse(readFileSync('lotes_total_final.json', 'utf8'));
 let lotes = data.lotes || [];
 
 // Ordena por data_leilao descendente (últimas praças primeiro)
-const ultimaPraca = l => new Date(l.data_2a || l.data_leilao || 0);
+const ultimaPraca = l => Math.max(...[l.data_1a, l.data_2a, l.data_leilao].map(d => +new Date(d || 0)));
 lotes.sort((a, b) => ultimaPraca(b) - ultimaPraca(a));
 
 function brl(v) {
@@ -250,7 +250,7 @@ const html = `<!DOCTYPE html>
         const cidade = cidadeUF(l.path);
         const tipoClass = l.tipo === 'Fazenda' ? 'tipo-fazenda' : 'tipo-rural';
         const link = l.link_url || ('https://www.leilaodefazenda.com.br' + (l.path || ''));
-        const data1 = formatDate(l.data_1a || l.data_leilao);
+        const data1 = formatDate(l.data_1a || (l.data_2a ? '' : l.data_leilao));
         const data2 = l.data_2a ? formatDate(l.data_2a) : '-';
         const preco2 = l.preco_2a ? brl(l.preco_2a) : '-';
         const area = l.area || '-';
@@ -261,7 +261,7 @@ const html = `<!DOCTYPE html>
           <td>\${cidade}</td>
           <td><span class="tipo-badge \${tipoClass}">\${l.tipo}</span></td>
           <td>\${area}</td>
-          <td class="preco">\${brl(l.preco_1a || l.preco)}</td>
+          <td class="preco">\${l.data_2a && !l.preco_1a ? '-' : brl(l.preco_1a || l.preco)}</td>
           <td><small>\${data1}</small></td>
           <td class="preco">\${preco2}</td>
           <td><small>\${data2}</small></td>
