@@ -157,6 +157,7 @@ const html = `<!DOCTYPE html>
         l.cidade = cidadeUF(l.path);
         l.praca = pracaVigente(l, AGORA);
         l.valor = l.praca.valor;
+        if (l.prazo) Object.assign(l, l.prazo, { data_leilao: '' });
         // Sem praça numerada no site: a data do leilão entra como 1ª
         if (!l.data_1a && !l.data_2a && l.data_leilao) { l.data_1a = l.data_leilao; l.preco_1a = l.preco; }
       });
@@ -232,9 +233,12 @@ const html = `<!DOCTYPE html>
         const area = l.area || '-';
         const p = l.praca;
         const classe = p.situacao === 2 ? 'praca-fim' : p.nome === '1ª' || p.nome === 'Leilão' ? '' : 'praca-2';
-        const rotulo = p.situacao === 2 ? 'Encerrado' : /ª/.test(p.nome) ? p.nome + ' praça' : p.nome;
-        const proxima = p.situacao === 1 ? '<small>Sem data</small>' :
+        const rotulo = p.situacao === 2 ? 'Encerrado' :
+          l.comprei && !l.data_2a && !(l.prazo && l.prazo.fonte === 'oficial') ? 'Prazo' : /ª/.test(p.nome) ? p.nome + (l.comprei ? ' fase' : ' praça') : p.nome;
+        const proxima = p.situacao === 1 ? (l.comprei ? '<small>Prazo a confirmar</small>' : '<small>Sem data</small>') :
           \`<span class="praca-badge \${classe}">\${rotulo}</span><br><small>\${formatDate(p.data)}</small>\`;
+        const oficial = l.comprei && l.comprei.id ?
+          \`<br><a href="https://comprei.pgfn.gov.br/anuncio/detalhe/\${l.comprei.id}" target="_blank" class="link-btn"><small>ver no Comprei ↗</small></a>\` : '';
         const passou = d => d && d < AGORA ? ' passada' : '';
         const valor = v => Number(v) >= 1 ? brl(v) : '-';
 
@@ -244,7 +248,7 @@ const html = `<!DOCTYPE html>
           <td>\${cidade}</td>
           <td><span class="tipo-badge \${tipoClass}">\${l.tipo}</span></td>
           <td>\${area}</td>
-          <td class="data">\${proxima}</td>
+          <td class="data">\${proxima}\${oficial}</td>
           <td class="preco">\${valor(p.valor || (p.situacao === 1 ? l.preco : ''))}</td>
           <td class="preco\${passou(l.data_1a)}">\${valor(l.preco_1a)}</td>
           <td class="data\${passou(l.data_1a)}"><small>\${formatDate(l.data_1a)}</small></td>

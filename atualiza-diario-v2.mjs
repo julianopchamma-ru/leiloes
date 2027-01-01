@@ -2,6 +2,7 @@
 // remove os que saíram e completa área/praças pela página de cada imóvel (uma vez só por imóvel).
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { varreCatalogo, buscaDetalhes, completaPelaDescricao } from './site.mjs';
+import { ajustaComprei } from './comprei.mjs';
 import { agoraBrasilia, pracaVigente, comparaPracas } from './pracas.mjs';
 
 const ARQ = 'lotes_total_final.json';
@@ -22,7 +23,10 @@ for (const [id, l] of map) {
   l.area = a.area || '';
   // Data nova que não é uma praça já conhecida: o anúncio mudou, então relê a página do imóvel
   const conhecida = !l.data_leilao || [a.data_leilao, a.data_1a, a.data_2a, a.data_3a].includes(l.data_leilao);
-  if (a.detalhes_em && conhecida) l.detalhes_em = a.detalhes_em;
+  // Prazos do Comprei são prorrogados: confere de novo a cada 7 dias
+  const vencido = a.comprei && Date.now() - new Date(a.detalhes_em) > 7 * 864e5;
+  if (a.detalhes_em && conhecida && !vencido) l.detalhes_em = a.detalhes_em;
+  if (a.comprei) l.comprei = a.comprei;
   if (!l.path) { l.path = a.path; l.link_url = a.link_url; }
   const semPraca = !l.data_1a && !l.data_2a;
   if (semPraca || (!l.data_1a && a.data_1a && a.data_1a <= l.data_2a)) { l.data_1a = a.data_1a || ''; l.preco_1a = a.preco_1a || ''; }
@@ -42,7 +46,9 @@ for (const [id, a] of antigos) {
 }
 console.log(`novos: ${novos} | preço/data alterados: ${alterados} | saíram: ${saidos}`);
 
+let resumoComprei;
 function salva() {
+  resumoComprei = ajustaComprei([...map.values()]);
   const agora = agoraBrasilia();
   const lotes = [...map.values()].map(l => [pracaVigente(l, agora), l])
     .sort(([p, a], [q, b]) => comparaPracas(p, q) || Number(b.id) - Number(a.id)).map(([, l]) => l);
@@ -62,6 +68,7 @@ await Promise.all([1, 2, 3, 4].map(async () => {
       if (d.area) l.area = d.area;
       if (!l.data_1a && d.data_1a) { l.data_1a = d.data_1a; l.preco_1a = d.preco_1a; }
       if (!l.data_2a && d.data_2a) { l.data_2a = d.data_2a; l.preco_2a = d.preco_2a; }
+      if (d.comprei) l.comprei = d.comprei;
       Object.assign(l, completaPelaDescricao(l, d.desc || ''));
       l.detalhes_em = new Date().toISOString().slice(0, 10);
       if (++feitos % 200 === 0) { salva(); console.log(`  ${feitos} consultados`); }
@@ -70,4 +77,5 @@ await Promise.all([1, 2, 3, 4].map(async () => {
   }
 }));
 salva();
+console.log(`Comprei: ${JSON.stringify(resumoComprei.conta)} | datas em lote ignoradas: ${resumoComprei.emLote.join(', ')}`);
 console.log(`OK total agora ${map.size}. Detalhes: ${feitos} consultados, ${erros} erros, ${fila.length} para a próxima execução.`);

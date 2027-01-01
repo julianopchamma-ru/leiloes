@@ -7,7 +7,8 @@ export function agoraBrasilia() {
 
 // Próxima praça a acontecer: a 1ª que ainda não encerrou. Se a 1ª passou, é a 2ª, e assim por diante.
 // situacao: 0 = marcada, 1 = sem data divulgada, 2 = todas encerradas (devolve a última)
-export function pracaVigente(l, agora) {
+export function pracaVigente(lote, agora) {
+  const l = lote.prazo || lote; // prazo: datas conferidas das vendas do Comprei (ver comprei.mjs)
   const lista = [
     { nome: '1ª', data: l.data_1a, valor: l.preco_1a },
     { nome: '2ª', data: l.data_2a, valor: l.preco_2a },

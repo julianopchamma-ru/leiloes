@@ -1,4 +1,6 @@
 // Acesso e leitura do site leilaodefazenda.com.br (compartilhado pelos scripts de coleta)
+import { leComprei } from './comprei.mjs';
+
 export const SITE = 'https://www.leilaodefazenda.com.br';
 const LISTA = `${SITE}/encontre-seu-imovel?ordem=`;
 const espera = ms => new Promise(r => setTimeout(r, ms));
@@ -182,5 +184,7 @@ export async function buscaDetalhes(path) {
 }
 
 export function leDetalhes(html) {
-  return { area: leArea(html), desc: leDescricao(html), ...lePracas(textoPuro(html), '\\s+às\\s+(\\d{2}:\\d{2})') };
+  const texto = textoPuro(html), desc = leDescricao(html);
+  const descHtml = (html.match(/<b>Descrição:<\/b>([^]*?)<\/div>/) || ['', ''])[1];
+  return { area: leArea(html), desc, comprei: leComprei(texto, descHtml, desc), ...lePracas(texto, '\\s+às\\s+(\\d{2}:\\d{2})') };
 }
