@@ -1,7 +1,8 @@
 // Coleta diária: varre o catálogo inteiro, atualiza preços e datas, acrescenta os novos,
 // remove os que saíram e completa área/praças pela página de cada imóvel (uma vez só por imóvel).
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { varreCatalogo, buscaDetalhes } from './site.mjs';
+import { varreCatalogo, buscaDetalhes, completaPelaDescricao } from './site.mjs';
+import { agoraBrasilia, pracaVigente, comparaPracas } from './pracas.mjs';
 
 const ARQ = 'lotes_total_final.json';
 const LIMITE_MS = Number(process.env.LIMITE_DETALHES_MS || 9 * 60 * 1000);
@@ -19,11 +20,18 @@ for (const [id, l] of map) {
   if (!a) { novos++; continue; }
   if (a.preco !== l.preco || a.data_leilao !== l.data_leilao) alterados++;
   l.area = a.area || '';
-  if (a.detalhes_em) l.detalhes_em = a.detalhes_em;
+  // Data nova que não é uma praça já conhecida: o anúncio mudou, então relê a página do imóvel
+  const conhecida = !l.data_leilao || [a.data_leilao, a.data_1a, a.data_2a, a.data_3a].includes(l.data_leilao);
+  if (a.detalhes_em && conhecida) l.detalhes_em = a.detalhes_em;
   if (!l.path) { l.path = a.path; l.link_url = a.link_url; }
   const semPraca = !l.data_1a && !l.data_2a;
   if (semPraca || (!l.data_1a && a.data_1a && a.data_1a <= l.data_2a)) { l.data_1a = a.data_1a || ''; l.preco_1a = a.preco_1a || ''; }
   if (semPraca || (!l.data_2a && l.data_1a === a.data_1a)) { l.data_2a = a.data_2a || ''; l.preco_2a = a.preco_2a || ''; }
+  if (semPraca && a.data_3a) { l.data_3a = a.data_3a; l.preco_3a = a.preco_3a || ''; }
+  // A listagem apaga o valor das praças encerradas e nem sempre traz o da 2ª: mantém o já conhecido
+  for (const n of ['1a', '2a', '3a']) {
+    if (l[`data_${n}`] && l[`data_${n}`] === a[`data_${n}`] && !l[`preco_${n}`]) l[`preco_${n}`] = a[`preco_${n}`] || '';
+  }
 }
 
 // Só remove quando a varredura cobriu o catálogo inteiro
@@ -35,8 +43,9 @@ for (const [id, a] of antigos) {
 console.log(`novos: ${novos} | preço/data alterados: ${alterados} | saíram: ${saidos}`);
 
 function salva() {
-  const ultima = l => [l.data_2a, l.data_1a, l.data_leilao].reduce((x, y) => ((y || '') > x ? y : x), '');
-  const lotes = [...map.values()].sort((a, b) => ultima(b).localeCompare(ultima(a)) || Number(b.id) - Number(a.id));
+  const agora = agoraBrasilia();
+  const lotes = [...map.values()].map(l => [pracaVigente(l, agora), l])
+    .sort(([p, a], [q, b]) => comparaPracas(p, q) || Number(b.id) - Number(a.id)).map(([, l]) => l);
   writeFileSync(ARQ, JSON.stringify({ total: lotes.length, data: new Date().toISOString(), lotes }, null, 2), 'utf8');
 }
 salva();
@@ -53,6 +62,7 @@ await Promise.all([1, 2, 3, 4].map(async () => {
       if (d.area) l.area = d.area;
       if (!l.data_1a && d.data_1a) { l.data_1a = d.data_1a; l.preco_1a = d.preco_1a; }
       if (!l.data_2a && d.data_2a) { l.data_2a = d.data_2a; l.preco_2a = d.preco_2a; }
+      Object.assign(l, completaPelaDescricao(l, d.desc || ''));
       l.detalhes_em = new Date().toISOString().slice(0, 10);
       if (++feitos % 200 === 0) { salva(); console.log(`  ${feitos} consultados`); }
     } catch (e) { erros++; console.log(`  erro no imóvel ${l.id}: ${e.message}`); }

@@ -26,8 +26,45 @@ function lePraca(texto, n, sep) {
 }
 
 function lePracas(texto, sep) {
-  const p1 = lePraca(texto, 1, sep), p2 = lePraca(texto, 2, sep);
-  return { data_1a: p1.data, preco_1a: p1.preco, data_2a: p2.data, preco_2a: p2.preco };
+  const p1 = lePraca(texto, 1, sep), p3 = lePraca(texto, 3, sep);
+  let p2 = lePraca(texto, 2, sep);
+  // Alguns leiloeiros cadastram "31/12" sem valor quando não há 2ª praça definida
+  if (/-12-31/.test(p2.data) && !p2.preco) p2 = { data: '', preco: '' };
+  return { data_1a: p1.data, preco_1a: p1.preco, data_2a: p2.data, preco_2a: p2.preco, data_3a: p3.data, preco_3a: p3.preco };
+}
+
+// Praça informada só no texto: "2º Leilão: 03/03/2027, às 14h30, com lance mínimo de R$ 287.496,10",
+// "Lance 2º Leilão: R$... Encerramento 2º Leilão em: 24/02/2027 às 14:00"
+function pracaNaDescricao(desc, n) {
+  const ord = `${n}\\s?[ªºo°a]\\.?\\s*(?:leilão|praça|hasta)`;
+  const semOutra = '(?:(?!\\d\\s?[ªºo°a]\\.?\\s*(?:leilão|praça|hasta))[^])'; // não invade a outra praça
+  const d = desc.match(new RegExp(`${ord}(?:(?!R\\$)${semOutra}){0,60}?(\\d{2})[/.](\\d{2})[/.](20\\d{2})(?:${semOutra}{0,20}?\\b(\\d{1,2})\\s?[:h]\\s?(\\d{2})?)?(${semOutra}{0,60})`, 'i'));
+  const v = desc.match(new RegExp(`(?:lance|valor)[^R\\d]{0,25}${ord}\\s*:?\\s*R\\$\\s*([\\d.]+,\\d{2})`, 'i')) ||
+    (d && d[6].match(/(?:lance|valor)[^\d]{0,40}R\$\s*([\d.]+,\d{2})/i));
+  return {
+    data: d ? `${d[3]}-${d[2]}-${d[1]} ${(d[4] || '00').padStart(2, '0')}:${d[5] || '00'}:00` : '',
+    preco: v ? numero(v[1]) : '',
+  };
+}
+
+// Completa com a descrição só o que o site não informou nos campos próprios
+export function completaPelaDescricao(l, desc) {
+  const d1 = pracaNaDescricao(desc, 1), d2 = pracaNaDescricao(desc, 2);
+  const r = {};
+  if (!l.data_1a && !l.data_2a && !l.data_leilao && d1.data) { r.data_1a = d1.data; r.preco_1a = d1.preco; }
+  const data1 = l.data_1a || r.data_1a || '', preco1 = Number(l.preco_1a || r.preco_1a || 0);
+  // Descrição de um leilão anterior (datas diferentes das do site) não serve
+  const mesmoLeilao = !d1.data || !data1 || d1.data.slice(0, 10) === data1.slice(0, 10);
+  if (!l.data_2a && mesmoLeilao && data1 && d2.data > data1) r.data_2a = d2.data;
+  const data2 = l.data_2a || r.data_2a || '';
+  if (data2 && !l.preco_2a && d2.preco && (!d2.data || d2.data.slice(0, 10) === data2.slice(0, 10)) &&
+      (!preco1 || Number(d2.preco) <= preco1)) r.preco_2a = d2.preco;
+  return r;
+}
+
+function leDescricao(html) {
+  const d = html.match(/<b>Descrição:<\/b>([^]*?)<\/div>/);
+  return d ? textoPuro(d[1]) : '';
 }
 
 function textoPuro(html) {
@@ -50,7 +87,7 @@ export function parseLista(html, map) {
       desconto: campo(/discount:\s*([\d.]+)/), brand: campo(/item_brand:\s*"([^"]*)"/),
       tipo: campo(/item_variant:\s*"([^"]*)"/), preco: campo(/price:\s*([\d.]+)/),
       data_leilao: campo(/item_category4:\s*"([^"]*)"/),
-      data_1a: '', preco_1a: '', data_2a: '', preco_2a: '', area: '', path: '', link_url: '',
+      data_1a: '', preco_1a: '', data_2a: '', preco_2a: '', data_3a: '', preco_3a: '', area: '', path: '', link_url: '',
     });
   }
   const rl = /href="(\/imovel\/[^"]+-(\d+))"/g;
@@ -108,8 +145,7 @@ function medida(num, uni) {
 // (mostra 67.600 m² como "67,60 m²" e hectares/alqueires como m²), então só vale quando a
 // descrição o confirma ou quando não há outra informação e o valor é plausível.
 export function leArea(html) {
-  const d = html.match(/<b>Descrição:<\/b>([^]*?)<\/div>/);
-  const desc = d ? textoPuro(d[1]) : '';
+  const desc = leDescricao(html);
   const lidas = [...desc.matchAll(new RegExp(MEDIDA, 'giu'))]
     .map(m => ({ ...medida(m[1], m[2]), antes: desc.slice(Math.max(0, m.index - 60), m.index) }))
     .filter(m => m.valor !== 0);
@@ -142,5 +178,9 @@ export function leArea(html) {
 export async function buscaDetalhes(path) {
   const { status, html } = await fetchHtml(SITE + path);
   if (!html) return { status };
-  return { status, area: leArea(html), ...lePracas(textoPuro(html), '\\s+às\\s+(\\d{2}:\\d{2})') };
+  return { status, ...leDetalhes(html) };
+}
+
+export function leDetalhes(html) {
+  return { area: leArea(html), desc: leDescricao(html), ...lePracas(textoPuro(html), '\\s+às\\s+(\\d{2}:\\d{2})') };
 }

@@ -1,47 +1,11 @@
-// Gera HTML completo com todas as informações: link, área, datas, ordenado por última praça
+// Gera HTML completo com todas as informações: link, área, datas, em ordem de acontecimento das praças
 import { readFileSync, writeFileSync } from 'node:fs';
+import { agoraBrasilia, pracaVigente, comparaPracas } from './pracas.mjs';
 
 const data = JSON.parse(readFileSync('lotes_total_final.json', 'utf8'));
 let lotes = data.lotes || [];
 
-// Ordena por data_leilao descendente (últimas praças primeiro)
-const ultimaPraca = l => Math.max(...[l.data_1a, l.data_2a, l.data_leilao].map(d => +new Date(d || 0)));
-lotes.sort((a, b) => ultimaPraca(b) - ultimaPraca(a));
-
-function brl(v) {
-  if (!v || v === '0' || v === 0) return 'N/A';
-  const num = Number(v);
-  return new Intl.NumberFormat('pt-BR', {
-    style: 'currency',
-    currency: 'BRL',
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0
-  }).format(num);
-}
-
-function formatDate(dateStr) {
-  if (!dateStr) return 'Pendente';
-  try {
-    // Tenta vários formatos
-    const d = new Date(dateStr);
-    if (isNaN(d)) return dateStr;
-    return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' }) +
-           ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-  } catch (e) {
-    return dateStr;
-  }
-}
-
-function cidadeUF(path, nome) {
-  if (!path) return 'N/A';
-  const m = path.match(/^\/imovel\/([a-z]{2})\/([^\/]+)\//);
-  if (m) {
-    const uf = m[1].toUpperCase();
-    const cidade = m[2].split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-    return `${cidade}/${uf}`;
-  }
-  return 'N/A';
-}
+// A ordenação é feita no navegador, com a hora de quem abre: a praça que encerrou dá lugar à seguinte
 
 // Chunks para não sobrecarregar o HTML
 const chunks = [];
@@ -104,6 +68,11 @@ const html = `<!DOCTYPE html>
     .tipo-rural { background: rgba(212,188,0,0.15); color: #9d7e00; }
     .preco { font-weight: 600; color: var(--accent-green); }
     .desconto { background: rgba(220,38,38,0.1); color: var(--accent-red); padding: 1px 4px; border-radius: 2px; font-size: 9px; font-weight: 600; }
+    .praca-badge { display: inline-block; padding: 1px 5px; border-radius: 3px; font-size: 9px; font-weight: 700; white-space: nowrap; background: rgba(45,106,79,0.15); color: var(--accent-green); }
+    .praca-2 { background: rgba(0,132,212,0.15); color: var(--accent-blue); }
+    .praca-fim { background: var(--border-color); color: var(--text-secondary); }
+    .passada, .passada.preco { color: var(--text-secondary); text-decoration: line-through; font-weight: 400; }
+    td.data { white-space: nowrap; }
     .link-btn { color: var(--accent-blue); text-decoration: none; cursor: pointer; }
     .link-btn:hover { text-decoration: underline; }
     .pagination { margin-top: 12px; text-align: center; display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
@@ -118,7 +87,7 @@ const html = `<!DOCTYPE html>
   <div class="container">
     <div class="header">
       <h1>🌾 Lotes de Fazenda em Leilão</h1>
-      <p>Banco de Dados Completo • Ordenado por Data da Última Praça</p>
+      <p>Banco de Dados Completo • Em ordem de acontecimento: a próxima praça vem primeiro</p>
     </div>
 
     <div class="stats">
@@ -149,10 +118,12 @@ const html = `<!DOCTYPE html>
             <th onclick="sort('cidade')" title="Clique para ordenar">Localização</th>
             <th onclick="sort('tipo')" title="Clique para ordenar">Tipo</th>
             <th>Área</th>
-            <th onclick="sort('preco')" title="Clique para ordenar">1ª Praça</th>
-            <th onclick="sort('data_leilao')" title="Clique para ordenar">Data 1ª</th>
-            <th>2ª Praça</th>
-            <th>Data 2ª</th>
+            <th onclick="sort('praca')" title="Clique para ordenar">Próxima praça</th>
+            <th onclick="sort('valor')" title="Clique para ordenar">Valor atual</th>
+            <th onclick="sort('preco_1a')" title="Clique para ordenar">1ª Praça</th>
+            <th onclick="sort('data_1a')" title="Clique para ordenar">Data 1ª</th>
+            <th onclick="sort('preco_2a')" title="Clique para ordenar">2ª Praça</th>
+            <th onclick="sort('data_2a')" title="Clique para ordenar">Data 2ª</th>
             <th onclick="sort('desconto')" title="Clique para ordenar">%</th>
             <th>Leiloeiro</th>
             <th>Acesso</th>
@@ -165,7 +136,7 @@ const html = `<!DOCTYPE html>
     <div class="pagination" id="pagination"></div>
 
     <div class="footer">
-      <p>🔄 Atualizado em ${new Date().toLocaleDateString('pt-BR')} às ${new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'})} • ${lotes.length} imóveis</p>
+      <p>🔄 Atualizado em ${new Date().toLocaleDateString('pt-BR', {timeZone:'America/Sao_Paulo'})} às ${new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit', timeZone:'America/Sao_Paulo'})} (Brasília) • ${lotes.length} imóveis</p>
     </div>
   </div>
 
@@ -175,12 +146,22 @@ const html = `<!DOCTYPE html>
     let filteredLotes = [];
     let currentPage = 1;
     const ROWS_PER_PAGE = 40;
-    let sortCol = '', sortDir = 'desc';
+    let sortCol = 'praca', sortDir = 'asc';
+    const AGORA = agoraBrasilia();
+
+    ${[agoraBrasilia, pracaVigente, comparaPracas].map(String).join('\n').replace(/\n/g, '\n    ')}
 
     function init() {
-      allLotes = CHUNKS.flat(); // já ordenados por data da última praça (desc)
-      allLotes.forEach(l => { l.cidade = cidadeUF(l.path); });
-      filteredLotes = allLotes;
+      allLotes = CHUNKS.flat();
+      allLotes.forEach(l => {
+        l.cidade = cidadeUF(l.path);
+        l.praca = pracaVigente(l, AGORA);
+        l.valor = l.praca.valor;
+        // Sem praça numerada no site: a data do leilão entra como 1ª
+        if (!l.data_1a && !l.data_2a && l.data_leilao) { l.data_1a = l.data_leilao; l.preco_1a = l.preco; }
+      });
+      allLotes.sort((a, b) => comparaPracas(a.praca, b.praca));
+      filteredLotes = allLotes.slice();
       updateStats();
       render();
       document.getElementById('loading').style.display = 'none';
@@ -213,31 +194,29 @@ const html = `<!DOCTYPE html>
         return match && typeMatch;
       });
 
+      aplicaOrdem();
       currentPage = 1;
       updateStats();
       render();
     }
 
+    const NUMERICAS = ['id', 'valor', 'preco_1a', 'preco_2a', 'desconto'];
+
+    function aplicaOrdem() {
+      const sinal = sortDir === 'asc' ? 1 : -1;
+      filteredLotes.sort((a, b) => {
+        if (sortCol === 'praca') return sinal * comparaPracas(a.praca, b.praca);
+        const x = a[sortCol], y = b[sortCol];
+        const vx = !x || Number(x) < 1, vy = !y || Number(y) < 1;
+        if (vx || vy) return vx - vy; // vazios sempre no fim
+        return sinal * (NUMERICAS.includes(sortCol) ? Number(x) - Number(y) : String(x).localeCompare(String(y), 'pt-BR'));
+      });
+    }
+
     function sort(col) {
       if (sortCol === col) sortDir = sortDir === 'asc' ? 'desc' : 'asc';
-      else { sortCol = col; sortDir = col === 'data_leilao' ? 'desc' : 'asc'; }
-
-      filteredLotes.sort((a, b) => {
-        const aVal = a[col], bVal = b[col];
-        let cmp = 0;
-
-        if (col === 'preco' || col === 'desconto') {
-          cmp = Number((col === 'preco' && a.preco_1a) || aVal || 0) - Number((col === 'preco' && b.preco_1a) || bVal || 0);
-        } else if (col === 'data_leilao') {
-          cmp = new Date(a.data_1a || aVal || 0) - new Date(b.data_1a || bVal || 0);
-        } else if (typeof aVal === 'string') {
-          cmp = (aVal || '').localeCompare(bVal || '');
-        } else {
-          cmp = (aVal || 0) - (bVal || 0);
-        }
-
-        return sortDir === 'asc' ? cmp : -cmp;
-      });
+      else { sortCol = col; sortDir = 'asc'; }
+      aplicaOrdem();
       currentPage = 1;
       render();
     }
@@ -250,13 +229,14 @@ const html = `<!DOCTYPE html>
         const cidade = cidadeUF(l.path);
         const tipoClass = l.tipo === 'Fazenda' ? 'tipo-fazenda' : 'tipo-rural';
         const link = l.link_url || ('https://www.leilaodefazenda.com.br' + (l.path || ''));
-        const data1 = formatDate(l.data_1a || (l.data_2a ? '' : l.data_leilao));
-        const data2 = l.data_2a ? formatDate(l.data_2a) : '-';
-        const preco2 = l.preco_2a ? brl(l.preco_2a) : '-';
         const area = l.area || '-';
-        // 1ª e 2ª já passaram e há nova data marcada (3ª praça em diante)
-        const proxima = l.data_2a && l.data_leilao > l.data_2a
-          ? \`<br><small><strong>Próxima: \${formatDate(l.data_leilao)}<br>\${brl(l.preco)}</strong></small>\` : '';
+        const p = l.praca;
+        const classe = p.situacao === 2 ? 'praca-fim' : p.nome === '1ª' || p.nome === 'Leilão' ? '' : 'praca-2';
+        const rotulo = p.situacao === 2 ? 'Encerrado' : /ª/.test(p.nome) ? p.nome + ' praça' : p.nome;
+        const proxima = p.situacao === 1 ? '<small>Sem data</small>' :
+          \`<span class="praca-badge \${classe}">\${rotulo}</span><br><small>\${formatDate(p.data)}</small>\`;
+        const passou = d => d && d < AGORA ? ' passada' : '';
+        const valor = v => Number(v) >= 1 ? brl(v) : '-';
 
         return \`<tr>
           <td><strong>\${l.id}</strong></td>
@@ -264,10 +244,12 @@ const html = `<!DOCTYPE html>
           <td>\${cidade}</td>
           <td><span class="tipo-badge \${tipoClass}">\${l.tipo}</span></td>
           <td>\${area}</td>
-          <td class="preco">\${l.data_2a && !l.preco_1a ? '-' : brl(l.preco_1a || l.preco)}</td>
-          <td><small>\${data1}</small></td>
-          <td class="preco">\${preco2}</td>
-          <td><small>\${data2}</small>\${proxima}</td>
+          <td class="data">\${proxima}</td>
+          <td class="preco">\${valor(p.valor || (p.situacao === 1 ? l.preco : ''))}</td>
+          <td class="preco\${passou(l.data_1a)}">\${valor(l.preco_1a)}</td>
+          <td class="data\${passou(l.data_1a)}"><small>\${formatDate(l.data_1a)}</small></td>
+          <td class="preco\${passou(l.data_2a)}">\${valor(l.preco_2a)}</td>
+          <td class="data\${passou(l.data_2a)}"><small>\${formatDate(l.data_2a)}</small></td>
           <td>\${l.desconto && l.desconto !== '0.00' ? \`<span class="desconto">\${l.desconto}%</span>\` : '-'}</td>
           <td><small>\${(l.brand || '').substring(0,16)}</small></td>
           <td><a href="\${link}" target="_blank" class="link-btn" title="\${l.nome}">🔗</a></td>
@@ -304,14 +286,13 @@ const html = `<!DOCTYPE html>
       return m ? \`\${m[2].split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}/\${m[1].toUpperCase()}\` : 'N/A';
     }
 
+    // "2027-01-12 15:00:00" -> "12/01/2027 15:00", sem passar por Date (evita fuso do aparelho).
+    // Madrugada (00:00, 03:00) é o site sem horário informado: mostra só a data
     function formatDate(d) {
       if (!d) return '-';
-      try {
-        const dt = new Date(d);
-        if (isNaN(dt)) return d;
-        return dt.toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit', year:'numeric'}) +
-               ' ' + dt.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
-      } catch(e) { return d; }
+      const [data, hora] = d.split(' ');
+      const hm = (hora || '').slice(0, 5);
+      return data.split('-').reverse().join('/') + (hm >= '06:00' ? ' ' + hm : '');
     }
 
     document.getElementById('searchInput').addEventListener('input', filter);
@@ -323,4 +304,4 @@ const html = `<!DOCTYPE html>
 </html>`;
 
 writeFileSync('lotes_fazenda.html', html, 'utf8');
-console.log(`✓ HTML COMPLETO gerado: lotes_fazenda.html (${lotes.length} lotes, ordenado por data da última praça)`);
+console.log(`✓ HTML COMPLETO gerado: lotes_fazenda.html (${lotes.length} lotes, em ordem de acontecimento das praças)`);
