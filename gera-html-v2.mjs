@@ -254,6 +254,9 @@ const html = `<!DOCTYPE html>
         const data2 = l.data_2a ? formatDate(l.data_2a) : '-';
         const preco2 = l.preco_2a ? brl(l.preco_2a) : '-';
         const area = l.area || '-';
+        // 1ª e 2ª já passaram e há nova data marcada (3ª praça em diante)
+        const proxima = l.data_2a && l.data_leilao > l.data_2a
+          ? \`<br><small><strong>Próxima: \${formatDate(l.data_leilao)}<br>\${brl(l.preco)}</strong></small>\` : '';
 
         return \`<tr>
           <td><strong>\${l.id}</strong></td>
@@ -264,7 +267,7 @@ const html = `<!DOCTYPE html>
           <td class="preco">\${l.data_2a && !l.preco_1a ? '-' : brl(l.preco_1a || l.preco)}</td>
           <td><small>\${data1}</small></td>
           <td class="preco">\${preco2}</td>
-          <td><small>\${data2}</small></td>
+          <td><small>\${data2}</small>\${proxima}</td>
           <td>\${l.desconto && l.desconto !== '0.00' ? \`<span class="desconto">\${l.desconto}%</span>\` : '-'}</td>
           <td><small>\${(l.brand || '').substring(0,16)}</small></td>
           <td><a href="\${link}" target="_blank" class="link-btn" title="\${l.nome}">🔗</a></td>
