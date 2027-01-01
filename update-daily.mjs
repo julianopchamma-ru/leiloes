@@ -16,7 +16,11 @@ function logLine(msg) {
 async function runScript(script, label) {
   return new Promise((resolve, reject) => {
     logLine(`▶ ${label}...`);
-    const child = spawn('node', [script], { stdio: 'pipe' });
+    const child = spawn('node', [script], {
+      stdio: 'pipe',
+      // Faz o fetch do Node respeitar HTTPS_PROXY (necessário no ambiente em nuvem)
+      env: { ...process.env, NODE_USE_ENV_PROXY: '1' },
+    });
     let stdout = '', stderr = '';
 
     child.stdout.on('data', (d) => {
@@ -71,13 +75,14 @@ async function main() {
       if (hasChanges) {
         const hoje = new Date().toISOString().slice(0, 10);
         execSync(`git commit -m "Atualização diária de leilões (${hoje})"`, { stdio: 'pipe' });
-        execSync('git push', { stdio: 'pipe' });
+        execSync('git push origin HEAD:main', { stdio: 'pipe' });
         logLine('✓ lotes_total_final.json e lotes_fazenda.html commitados e enviados ao git');
       } else {
         logLine('Sem mudanças nos dados — nada para commitar');
       }
     } catch (e) {
       logLine(`✗ Falha ao commitar/enviar para o git: ${e.message}`);
+      throw new Error('dados gerados, mas não salvos no git');
     }
     logLine('');
 

@@ -5,11 +5,8 @@ const data = JSON.parse(readFileSync('lotes_total_final.json', 'utf8'));
 let lotes = data.lotes || [];
 
 // Ordena por data_leilao descendente (últimas praças primeiro)
-lotes.sort((a, b) => {
-  const da = new Date(a.data_leilao || '1970-01-01');
-  const db = new Date(b.data_leilao || '1970-01-01');
-  return db - da;
-});
+const ultimaPraca = l => new Date(l.data_2a || l.data_leilao || 0);
+lotes.sort((a, b) => ultimaPraca(b) - ultimaPraca(a));
 
 function brl(v) {
   if (!v || v === '0' || v === 0) return 'N/A';
@@ -40,7 +37,7 @@ function cidadeUF(path, nome) {
   const m = path.match(/^\/imovel\/([a-z]{2})\/([^\/]+)\//);
   if (m) {
     const uf = m[1].toUpperCase();
-    const cidade = m[2].split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
+    const cidade = m[2].split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
     return `${cidade}/${uf}`;
   }
   return 'N/A';
@@ -49,7 +46,7 @@ function cidadeUF(path, nome) {
 // Chunks para não sobrecarregar o HTML
 const chunks = [];
 for (let i = 0; i < lotes.length; i += 400) {
-  chunks.push(JSON.stringify(lotes.slice(i, i + 400)));
+  chunks.push(JSON.stringify(lotes.slice(i, i + 400)).replace(/</g, '\\u003c'));
 }
 
 const html = `<!DOCTYPE html>
@@ -178,12 +175,11 @@ const html = `<!DOCTYPE html>
     let filteredLotes = [];
     let currentPage = 1;
     const ROWS_PER_PAGE = 40;
-    let sortCol = 'data_leilao', sortDir = 'desc';
+    let sortCol = '', sortDir = 'desc';
 
     function init() {
-      allLotes = CHUNKS.flatMap(c => JSON.parse(c));
-      // Ordena por data_leilao DESC por padrão
-      allLotes.sort((a,b) => new Date(b.data_leilao||0) - new Date(a.data_leilao||0));
+      allLotes = CHUNKS.flat(); // já ordenados por data da última praça (desc)
+      allLotes.forEach(l => { l.cidade = cidadeUF(l.path); });
       filteredLotes = allLotes;
       updateStats();
       render();
@@ -231,9 +227,9 @@ const html = `<!DOCTYPE html>
         let cmp = 0;
 
         if (col === 'preco' || col === 'desconto') {
-          cmp = Number(aVal || 0) - Number(bVal || 0);
+          cmp = Number((col === 'preco' && a.preco_1a) || aVal || 0) - Number((col === 'preco' && b.preco_1a) || bVal || 0);
         } else if (col === 'data_leilao') {
-          cmp = new Date(bVal || 0) - new Date(aVal || 0);
+          cmp = new Date(a.data_1a || aVal || 0) - new Date(b.data_1a || bVal || 0);
         } else if (typeof aVal === 'string') {
           cmp = (aVal || '').localeCompare(bVal || '');
         } else {
@@ -254,7 +250,7 @@ const html = `<!DOCTYPE html>
         const cidade = cidadeUF(l.path);
         const tipoClass = l.tipo === 'Fazenda' ? 'tipo-fazenda' : 'tipo-rural';
         const link = l.link_url || ('https://www.leilaodefazenda.com.br' + (l.path || ''));
-        const data1 = formatDate(l.data_leilao);
+        const data1 = formatDate(l.data_1a || l.data_leilao);
         const data2 = l.data_2a ? formatDate(l.data_2a) : '-';
         const preco2 = l.preco_2a ? brl(l.preco_2a) : '-';
         const area = l.area || '-';
@@ -265,7 +261,7 @@ const html = `<!DOCTYPE html>
           <td>\${cidade}</td>
           <td><span class="tipo-badge \${tipoClass}">\${l.tipo}</span></td>
           <td>\${area}</td>
-          <td class="preco">\${brl(l.preco)}</td>
+          <td class="preco">\${brl(l.preco_1a || l.preco)}</td>
           <td><small>\${data1}</small></td>
           <td class="preco">\${preco2}</td>
           <td><small>\${data2}</small></td>
@@ -302,7 +298,7 @@ const html = `<!DOCTYPE html>
     function cidadeUF(path) {
       if (!path) return 'N/A';
       const m = path.match(/^\\/imovel\\/([a-z]{2})\\/([^\\/]+)\\//);
-      return m ? \`\${m[2].split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ')}/\${m[1].toUpperCase()}\` : 'N/A';
+      return m ? \`\${m[2].split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}/\${m[1].toUpperCase()}\` : 'N/A';
     }
 
     function formatDate(d) {
@@ -324,4 +320,4 @@ const html = `<!DOCTYPE html>
 </html>`;
 
 writeFileSync('lotes_fazenda.html', html, 'utf8');
-console.log(\`✓ HTML COMPLETO gerado: lotes_fazenda.html (\${lotes.length} lotes, ordenado por data da última praça)\`);
+console.log(`✓ HTML COMPLETO gerado: lotes_fazenda.html (${lotes.length} lotes, ordenado por data da última praça)`);

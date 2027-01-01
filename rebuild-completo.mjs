@@ -2,6 +2,7 @@
 // Varre o site em duas ordens (mais novos primeiro, mais antigos primeiro) para cobrir o
 // catálogo inteiro, já que cada ordem só expõe ~50 páginas no site.
 import { writeFileSync } from 'node:fs';
+import { parsePracas } from './pracas.mjs';
 
 const URL_NOVOS = 'https://www.leilaodefazenda.com.br/encontre-seu-imovel?ordem=dt_insert_d';
 const URL_ANTIGOS = 'https://www.leilaodefazenda.com.br/encontre-seu-imovel?ordem=dt_insert_a';
@@ -30,6 +31,7 @@ function parse(html, map) {
     const e = map.get(m[1]);
     if (e) e.data_leilao = m[2];
   }
+  parsePracas(html, map);
   return found;
 }
 
@@ -59,6 +61,10 @@ await crawl(URL_NOVOS, 'novos', all);
 await crawl(URL_ANTIGOS, 'antigos', all);
 
 const arr = [...all.values()];
+if (arr.length === 0) {
+  console.error('ERRO: nenhum imóvel coletado (site inacessível ou layout mudou) — base não gravada');
+  process.exit(1);
+}
 arr.sort((a, b) => new Date(b.data_leilao || 0) - new Date(a.data_leilao || 0));
 
 writeFileSync('lotes_total_final.json', JSON.stringify({ total: arr.length, data: new Date().toISOString(), lotes: arr }, null, 2), 'utf8');

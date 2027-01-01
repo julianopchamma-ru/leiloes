@@ -1,5 +1,6 @@
 // Versão expandida: coleta dados + area + 2a praca
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { parsePracas } from './pracas.mjs';
 
 const BASE = 'https://www.leilaodefazenda.com.br/encontre-seu-imovel?ordem=dt_insert_d';
 const base = JSON.parse(readFileSync('lotes_total_final.json','utf8'));
@@ -18,6 +19,7 @@ function parseList(html, map){
   while((m=rl.exec(html))!==null){ const e=map.get(m[2]); if(e && !e.path) { e.path=m[1]; e.link_url='https://www.leilaodefazenda.com.br'+m[1]; } }
   const rd = new RegExp('item_id:\\s*"([0-9]+)"[\\s\\S]{0,600}?item_category4:\\s*"([^"]+)"','g');
   while((m=rd.exec(html))!==null){ const e=map.get(m[1]); if(e) e.data_leilao=m[2]; }
+  parsePracas(html, map);
 }
 
 // Extrai dados detalhados de um lote individual
@@ -26,23 +28,15 @@ async function fetchLoteDetails(path) {
     const url = `https://www.leilaodefazenda.com.br${path}`;
     const {html} = await fetchHtml(url);
 
-    const result = { area: '', data_2a: '', preco_2a: '' };
+    const result = { area: '' };
 
-    // Tenta extrair área (em hectares ou m²)
-    const areaMatch = html.match(/(?:Área|área)[^\d]*?([0-9.,]+)\s*(?:ha|hectares|m²)/i);
-    if (areaMatch) result.area = areaMatch[1];
-
-    // Tenta extrair 2ª praça
-    const data2Match = html.match(/(?:2[ªa]\s*praça|segunda\s*praça|segunda\s*realização)[^\d]*?(\d{1,2}\/\d{1,2}\/\d{4}[^\d]*\d{1,2}:\d{2})/i);
-    if (data2Match) result.data_2a = data2Match[1];
-
-    // Tenta extrair preço 2ª praça
-    const preco2Match = html.match(/(?:2[ªa]\s*praça|segunda\s*praça)[^\d]*?R\$\s*([0-9.,]+)/i);
-    if (preco2Match) result.preco_2a = preco2Match[1];
+    // Tenta extrair área, guardando a unidade (hectares ou m²)
+    const areaMatch = html.match(/área[^\d<]*?([0-9.,]*\d)\s*(hectares|ha\b|m²)/i);
+    if (areaMatch) result.area = `${areaMatch[1]} ${/^h/i.test(areaMatch[2]) ? 'ha' : 'm²'}`;
 
     return result;
   } catch (e) {
-    return { area: '', data_2a: '', preco_2a: '' };
+    return { area: '' };
   }
 }
 
