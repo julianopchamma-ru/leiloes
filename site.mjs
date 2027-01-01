@@ -21,8 +21,8 @@ const numero = s => (s ? s.replace(/\./g, '').replace(',', '.') : '');
 
 // "1ª Praça: 11/01/2027 15:00 R$ ..." (listagem) ou "1° Praça: 11/01/2027 às 15:00 R$ ..." (página do imóvel)
 function lePraca(texto, n, sep) {
-  const m = texto.match(new RegExp(`${n}[ªa°º]\\s*Praça:?\\s*(\\d{2})/(\\d{2})/(\\d{4})${sep}(\\d{2}:\\d{2})(?:\\s*R\\$\\s*([\\d.]+(?:,\\d+)?))?`, 'i'));
-  return m ? { data: `${m[3]}-${m[2]}-${m[1]} ${m[4]}:00`, preco: numero(m[5]) } : { data: '', preco: '' };
+  const m = texto.match(new RegExp(`${n}[ªa°º]\\s*Praça:?\\s*(\\d{2})/(\\d{2})/(\\d{4})${sep}(?:\\s*R\\$\\s*([\\d.]+(?:,\\d+)?))?`, 'i'));
+  return m ? { data: `${m[3]}-${m[2]}-${m[1]} ${m[4] || '00:00'}:00`, preco: numero(m[5]) } : { data: '', preco: '' };
 }
 
 function lePracas(texto, sep) {
@@ -61,7 +61,7 @@ export function parseLista(html, map) {
   const rc = /<div class="infos">([^]*?)function tgonselected(\d+)\(/g;
   while ((m = rc.exec(html)) !== null) {
     const e = map.get(m[2]);
-    if (e) Object.assign(e, lePracas(textoPuro(m[1]), '\\s+'));
+    if (e) Object.assign(e, lePracas(textoPuro(m[1]), '(?:\\s+(\\d{2}:\\d{2}))?'));
   }
   return achados;
 }
@@ -142,5 +142,5 @@ export function leArea(html) {
 export async function buscaDetalhes(path) {
   const { status, html } = await fetchHtml(SITE + path);
   if (!html) return { status };
-  return { status, area: leArea(html), ...lePracas(textoPuro(html), '\\s+às\\s+') };
+  return { status, area: leArea(html), ...lePracas(textoPuro(html), '\\s+às\\s+(\\d{2}:\\d{2})') };
 }
