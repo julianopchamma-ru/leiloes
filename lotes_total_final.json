@@ -1,49 +1,7 @@
 {
-  "total": 1413,
-  "data": "2027-01-01T13:09:53.876Z",
+  "total": 1401,
+  "data": "2027-01-02T12:02:01.550Z",
   "lotes": [
-    {
-      "id": "3144796",
-      "nome": "Gleba De Terras em Leilão em Peixe / TO",
-      "desconto": "50.00",
-      "brand": "Prosperar Leilões",
-      "tipo": "Área Rural",
-      "preco": "2610000.00",
-      "data_leilao": "2027-01-01 11:30:00",
-      "data_1a": "2027-01-01 11:30:00",
-      "preco_1a": "2610000.00",
-      "data_2a": "",
-      "preco_2a": "",
-      "data_3a": "",
-      "preco_3a": "",
-      "area": "453,13 m²",
-      "path": "/imovel/to/peixe/gleba-de-terras-em-leilao-em-peixe-to-imovel--3144796",
-      "link_url": "https://www.leilaodefazenda.com.br/imovel/to/peixe/gleba-de-terras-em-leilao-em-peixe-to-imovel--3144796",
-      "detalhes_em": "2027-01-01"
-    },
-    {
-      "id": "3119130",
-      "nome": "Fazenda em Leilão em São José Do Rio Preto / SP",
-      "desconto": "50.00",
-      "brand": "Stilo Leilões Online",
-      "tipo": "Fazenda",
-      "preco": "1900000.00",
-      "data_leilao": "2027-01-01 20:00:00",
-      "data_1a": "2027-01-01 20:00:00",
-      "preco_1a": "1900000.00",
-      "data_2a": "2027-08-19 20:00:00",
-      "preco_2a": "950000.00",
-      "data_3a": "",
-      "preco_3a": "",
-      "area": "20,57,00 ha",
-      "path": "/imovel/sp/sao-jose-do-rio-preto/fazenda-em-leilao-em-sao-jose-do-rio-preto-sp-imovel--3119130",
-      "link_url": "https://www.leilaodefazenda.com.br/imovel/sp/sao-jose-do-rio-preto/fazenda-em-leilao-em-sao-jose-do-rio-preto-sp-imovel--3119130",
-      "detalhes_em": "2027-01-01",
-      "comprei": {
-        "id": "90206",
-        "avaliacao": ""
-      }
-    },
     {
       "id": "3209541",
       "nome": "Sítio em Leilão em Itabaianinha / SE",
@@ -1877,25 +1835,6 @@
       "detalhes_em": "2027-01-01"
     },
     {
-      "id": "3136448",
-      "nome": "Fazenda em Leilão em Rio Verde / GO",
-      "desconto": "0.00",
-      "brand": "Leilão Prático",
-      "tipo": "Fazenda",
-      "preco": "7800000.00",
-      "data_leilao": "2027-01-05 11:57:00",
-      "data_1a": "2027-01-05 11:57:00",
-      "preco_1a": "7800000.00",
-      "data_2a": "",
-      "preco_2a": "",
-      "data_3a": "",
-      "preco_3a": "",
-      "area": "57,022 ha",
-      "path": "/imovel/go/rio-verde/fazenda-em-leilao-em-rio-verde-go-imovel--3136448",
-      "link_url": "https://www.leilaodefazenda.com.br/imovel/go/rio-verde/fazenda-em-leilao-em-rio-verde-go-imovel--3136448",
-      "detalhes_em": "2027-01-01"
-    },
-    {
       "id": "3172052",
       "nome": "Fazenda em Leilão em Presidente Figueiredo / AM",
       "desconto": "0.00",
@@ -2980,7 +2919,7 @@
     },
     {
       "id": "3209121",
-      "nome": "Chácara em Leilão em outras / na",
+      "nome": "Chácara em Leilão em Aracaju / SE",
       "desconto": "50.00",
       "brand": "Leilão Prático",
       "tipo": "Área Rural",
@@ -2993,8 +2932,8 @@
       "data_3a": "",
       "preco_3a": "",
       "area": "492,33 m²",
-      "path": "/imovel/na/outras/chacara-em-leilao-em-outras-na-imovel--3209121",
-      "link_url": "https://www.leilaodefazenda.com.br/imovel/na/outras/chacara-em-leilao-em-outras-na-imovel--3209121",
+      "path": "/imovel/se/aracaju/chacara-em-leilao-em-aracaju-se-imovel--3209121",
+      "link_url": "https://www.leilaodefazenda.com.br/imovel/se/aracaju/chacara-em-leilao-em-aracaju-se-imovel--3209121",
       "detalhes_em": "2027-01-01",
       "comprei": {
         "id": "",
@@ -5252,25 +5191,6 @@
       "detalhes_em": "2027-01-01"
     },
     {
-      "id": "3211337",
-      "nome": "Chacara em Leilão em Cidelândia / MA",
-      "desconto": "0.00",
-      "brand": "Mega Leilões",
-      "tipo": "Área Rural",
-      "preco": "1101000.00",
-      "data_leilao": "2027-01-12 12:33:00",
-      "data_1a": "2027-01-12 12:33:00",
-      "preco_1a": "1101000.00",
-      "data_2a": "",
-      "preco_2a": "",
-      "data_3a": "",
-      "preco_3a": "",
-      "area": "18541,35 m²",
-      "path": "/imovel/ma/cidelandia/chacara-em-leilao-em-cidelandia-ma-imovel-banco-santander-3211337",
-      "link_url": "https://www.leilaodefazenda.com.br/imovel/ma/cidelandia/chacara-em-leilao-em-cidelandia-ma-imovel-banco-santander-3211337",
-      "detalhes_em": "2027-01-01"
-    },
-    {
       "id": "3191263",
       "nome": "Sítio em Leilão em Brasilândia De Minas / MG",
       "desconto": "0.00",
@@ -6522,6 +6442,44 @@
       }
     },
     {
+      "id": "3216759",
+      "nome": "Gleba De Terras em Leilão em Peixe / TO",
+      "desconto": "50.00",
+      "brand": "Prosperar Leilões",
+      "tipo": "Área Rural",
+      "preco": "2610000.00",
+      "data_leilao": "2027-01-16 11:30:00",
+      "data_1a": "2027-01-16 11:30:00",
+      "preco_1a": "2610000.00",
+      "data_2a": "",
+      "preco_2a": "",
+      "data_3a": "",
+      "preco_3a": "",
+      "area": "453,13 m²",
+      "path": "/imovel/to/peixe/gleba-de-terras-em-leilao-em-peixe-to-imovel--3216759",
+      "link_url": "https://www.leilaodefazenda.com.br/imovel/to/peixe/gleba-de-terras-em-leilao-em-peixe-to-imovel--3216759",
+      "detalhes_em": "2027-01-02"
+    },
+    {
+      "id": "3144796",
+      "nome": "Gleba De Terras em Leilão em Peixe / TO",
+      "desconto": "50.00",
+      "brand": "Prosperar Leilões",
+      "tipo": "Área Rural",
+      "preco": "2610000.00",
+      "data_leilao": "2027-01-16 11:30:00",
+      "data_1a": "2027-01-16 11:30:00",
+      "preco_1a": "2610000.00",
+      "data_2a": "",
+      "preco_2a": "",
+      "data_3a": "",
+      "preco_3a": "",
+      "area": "453,13 m²",
+      "path": "/imovel/to/peixe/gleba-de-terras-em-leilao-em-peixe-to-imovel--3144796",
+      "link_url": "https://www.leilaodefazenda.com.br/imovel/to/peixe/gleba-de-terras-em-leilao-em-peixe-to-imovel--3144796",
+      "detalhes_em": "2027-01-02"
+    },
+    {
       "id": "2836819",
       "nome": "Fazenda em Leilão em Vacaria / RS",
       "desconto": "50.00",
@@ -7071,25 +7029,6 @@
       "detalhes_em": "2027-01-01"
     },
     {
-      "id": "3107479",
-      "nome": "Fazenda em Leilão em outras / na",
-      "desconto": "0.00",
-      "brand": "Mouzar Baston Leilões",
-      "tipo": "Fazenda",
-      "preco": "48000.00",
-      "data_leilao": "2027-01-18 14:00:00",
-      "data_1a": "2027-01-18 10:00:00",
-      "preco_1a": "",
-      "data_2a": "2027-01-18 14:00:00",
-      "preco_2a": "48000.00",
-      "data_3a": "",
-      "preco_3a": "",
-      "area": "",
-      "path": "/imovel/na/outras/fazenda-em-leilao-em-outras-na-imovel--3107479",
-      "link_url": "https://www.leilaodefazenda.com.br/imovel/na/outras/fazenda-em-leilao-em-outras-na-imovel--3107479",
-      "detalhes_em": "2027-01-01"
-    },
-    {
       "id": "3193687",
       "nome": "Chácara em Leilão em Maçambará / RS",
       "desconto": "0.00",
@@ -7480,7 +7419,7 @@
     {
       "id": "3135932",
       "nome": "Rural em Leilão em Jataúba / PE",
-      "desconto": "90.00",
+      "desconto": "0.00",
       "brand": "Diogo Martins Leiloeiro",
       "tipo": "Área Rural",
       "preco": "250000.00",
@@ -7948,6 +7887,25 @@
         "id": "98817",
         "avaliacao": ""
       }
+    },
+    {
+      "id": "3207923",
+      "nome": "Gleba De Terras em Leilão em Bela Vista De Goiás / GO",
+      "desconto": "0.00",
+      "brand": "Leilo ",
+      "tipo": "Área Rural",
+      "preco": "14700000.00",
+      "data_leilao": "2027-01-21 09:00:00",
+      "data_1a": "2027-01-21 09:00:00",
+      "preco_1a": "14700000.00",
+      "data_2a": "",
+      "preco_2a": "",
+      "data_3a": "",
+      "preco_3a": "",
+      "area": "237,5968 ha",
+      "path": "/imovel/go/bela-vista-de-goias/gleba-de-terras-em-leilao-em-bela-vista-de-goias-go-imovel--3207923",
+      "link_url": "https://www.leilaodefazenda.com.br/imovel/go/bela-vista-de-goias/gleba-de-terras-em-leilao-em-bela-vista-de-goias-go-imovel--3207923",
+      "detalhes_em": "2027-01-02"
     },
     {
       "id": "3206404",
@@ -8954,6 +8912,25 @@
       "detalhes_em": "2027-01-01"
     },
     {
+      "id": "3156607",
+      "nome": "Fazenda em Leilão em Bonópolis / GO",
+      "desconto": "0.00",
+      "brand": "Leilo ",
+      "tipo": "Fazenda",
+      "preco": "21450000.00",
+      "data_leilao": "2027-01-25 09:00:00",
+      "data_1a": "2027-01-25 09:00:00",
+      "preco_1a": "21450000.00",
+      "data_2a": "",
+      "preco_2a": "",
+      "data_3a": "",
+      "preco_3a": "",
+      "area": "1.031,0161 ha",
+      "path": "/imovel/go/bonopolis/fazenda-em-leilao-em-bonopolis-go-imovel--3156607",
+      "link_url": "https://www.leilaodefazenda.com.br/imovel/go/bonopolis/fazenda-em-leilao-em-bonopolis-go-imovel--3156607",
+      "detalhes_em": "2027-01-02"
+    },
+    {
       "id": "3188897",
       "nome": "Lotes De Terras em Leilão em Curitibanos / SC",
       "desconto": "0.00",
@@ -9895,25 +9872,6 @@
         "id": "94589",
         "avaliacao": ""
       }
-    },
-    {
-      "id": "3190490",
-      "nome": "Chácaras em Leilão em São José Do Rio Preto / SP",
-      "desconto": "50.00",
-      "brand": "Renato Moysés Leilões",
-      "tipo": "Área Rural",
-      "preco": "36568.10",
-      "data_leilao": "2027-01-27 14:00:00",
-      "data_1a": "2027-01-27 14:00:00",
-      "preco_1a": "36568.10",
-      "data_2a": "2027-02-17 14:00:00",
-      "preco_2a": "18284.05",
-      "data_3a": "",
-      "preco_3a": "",
-      "area": "5.240 m²",
-      "path": "/imovel/sp/sao-jose-do-rio-preto/chacaras-em-leilao-em-sao-jose-do-rio-preto-sp-imovel--3190490",
-      "link_url": "https://www.leilaodefazenda.com.br/imovel/sp/sao-jose-do-rio-preto/chacaras-em-leilao-em-sao-jose-do-rio-preto-sp-imovel--3190490",
-      "detalhes_em": "2027-01-01"
     },
     {
       "id": "3162247",
@@ -10871,37 +10829,6 @@
       }
     },
     {
-      "id": "3169160",
-      "nome": "Área De Terras em Leilão em Palmares / PE",
-      "desconto": "0.00",
-      "brand": "Felipe Araujo Leiloeiro Oficial",
-      "tipo": "Área Rural",
-      "preco": "412500.00",
-      "data_leilao": "",
-      "data_1a": "",
-      "preco_1a": "",
-      "data_2a": "",
-      "preco_2a": "",
-      "data_3a": "",
-      "preco_3a": "",
-      "area": "3,0 ha",
-      "path": "/imovel/pe/palmares/area-de-terras-em-leilao-em-palmares-pe-imovel--3169160",
-      "link_url": "https://www.leilaodefazenda.com.br/imovel/pe/palmares/area-de-terras-em-leilao-em-palmares-pe-imovel--3169160",
-      "detalhes_em": "2027-01-01",
-      "comprei": {
-        "id": "",
-        "avaliacao": "825000.00",
-        "fase1": "2027-01-30 00:00:00"
-      },
-      "prazo": {
-        "fonte": "oficial",
-        "data_1a": "2027-01-30 00:00:00",
-        "preco_1a": "825000.00",
-        "data_2a": "",
-        "preco_2a": ""
-      }
-    },
-    {
       "id": "3104603",
       "nome": "Rural em Leilão em Santa Rita De Cássia / BA",
       "desconto": "50.00",
@@ -11401,25 +11328,6 @@
       "area": "5.075,00 m²",
       "path": "/imovel/sp/sao-carlos/chacara-em-leilao-em-sao-carlos-sp-imovel--3214688",
       "link_url": "https://www.leilaodefazenda.com.br/imovel/sp/sao-carlos/chacara-em-leilao-em-sao-carlos-sp-imovel--3214688",
-      "detalhes_em": "2027-01-01"
-    },
-    {
-      "id": "3210924",
-      "nome": "Chácara em Leilão em São Carlos / SP",
-      "desconto": "20.00",
-      "brand": "Kronberg Leilões",
-      "tipo": "Área Rural",
-      "preco": "318047.50",
-      "data_leilao": "2027-02-01 09:55:00",
-      "data_1a": "2027-02-01 09:55:00",
-      "preco_1a": "318047.50",
-      "data_2a": "2027-02-22 09:55:00",
-      "preco_2a": "254438.00",
-      "data_3a": "",
-      "preco_3a": "",
-      "area": "5.075,00 m²",
-      "path": "/imovel/sp/sao-carlos/chacara-em-leilao-em-sao-carlos-sp-imovel--3210924",
-      "link_url": "https://www.leilaodefazenda.com.br/imovel/sp/sao-carlos/chacara-em-leilao-em-sao-carlos-sp-imovel--3210924",
       "detalhes_em": "2027-01-01"
     },
     {
@@ -15226,7 +15134,7 @@
     },
     {
       "id": "3182488",
-      "nome": "Área De Terras em Leilão em outras / na",
+      "nome": "Área De Terras em Leilão em Lagoa Vermelha / RS",
       "desconto": "50.00",
       "brand": "Leiloeiro Dian",
       "tipo": "Área Rural",
@@ -15239,8 +15147,8 @@
       "data_3a": "",
       "preco_3a": "",
       "area": "2,00 ha",
-      "path": "/imovel/na/outras/area-de-terras-em-leilao-em-outras-na-imovel--3182488",
-      "link_url": "https://www.leilaodefazenda.com.br/imovel/na/outras/area-de-terras-em-leilao-em-outras-na-imovel--3182488",
+      "path": "/imovel/rs/lagoa-vermelha/area-de-terras-em-leilao-em-lagoa-vermelha-rs-imovel--3182488",
+      "link_url": "https://www.leilaodefazenda.com.br/imovel/rs/lagoa-vermelha/area-de-terras-em-leilao-em-lagoa-vermelha-rs-imovel--3182488",
       "detalhes_em": "2027-01-01"
     },
     {
@@ -16500,25 +16408,6 @@
       "area": "314.600 m²",
       "path": "/imovel/pr/campo-mourao/fazendas-em-leilao-em-campo-mourao-pr-imovel--3216478",
       "link_url": "https://www.leilaodefazenda.com.br/imovel/pr/campo-mourao/fazendas-em-leilao-em-campo-mourao-pr-imovel--3216478",
-      "detalhes_em": "2027-01-01"
-    },
-    {
-      "id": "3210899",
-      "nome": "Fazendas em Leilão em Campo Mourão / PR",
-      "desconto": "40.00",
-      "brand": "Kronberg Leilões",
-      "tipo": "Fazenda",
-      "preco": "6011127.02",
-      "data_leilao": "2027-02-17 09:20:00",
-      "data_1a": "2027-02-17 09:20:00",
-      "preco_1a": "6011127.02",
-      "data_2a": "2027-02-24 09:20:00",
-      "preco_2a": "3606676.21",
-      "data_3a": "",
-      "preco_3a": "",
-      "area": "314.600 m²",
-      "path": "/imovel/pr/campo-mourao/fazendas-em-leilao-em-campo-mourao-pr-imovel--3210899",
-      "link_url": "https://www.leilaodefazenda.com.br/imovel/pr/campo-mourao/fazendas-em-leilao-em-campo-mourao-pr-imovel--3210899",
       "detalhes_em": "2027-01-01"
     },
     {
@@ -19201,8 +19090,8 @@
     },
     {
       "id": "3193711",
-      "nome": "Parte De Terras em Leilão em outras / na",
-      "desconto": "0.00",
+      "nome": "Parte De Terras em Leilão em Boca Da Mata / AL",
+      "desconto": "90.00",
       "brand": "Diogo Martins Leiloeiro",
       "tipo": "Área Rural",
       "preco": "209698.53",
@@ -19214,8 +19103,8 @@
       "data_3a": "",
       "preco_3a": "",
       "area": "21,55 ha",
-      "path": "/imovel/na/outras/parte-de-terras-em-leilao-em-outras-na-imovel--3193711",
-      "link_url": "https://www.leilaodefazenda.com.br/imovel/na/outras/parte-de-terras-em-leilao-em-outras-na-imovel--3193711",
+      "path": "/imovel/al/boca-da-mata/parte-de-terras-em-leilao-em-boca-da-mata-al-imovel--3193711",
+      "link_url": "https://www.leilaodefazenda.com.br/imovel/al/boca-da-mata/parte-de-terras-em-leilao-em-boca-da-mata-al-imovel--3193711",
       "detalhes_em": "2027-01-01"
     },
     {
@@ -22413,6 +22302,29 @@
       "detalhes_em": "2027-01-01"
     },
     {
+      "id": "3119130",
+      "nome": "Fazenda em Leilão em São José Do Rio Preto / SP",
+      "desconto": "50.00",
+      "brand": "Stilo Leilões Online",
+      "tipo": "Fazenda",
+      "preco": "1900000.00",
+      "data_leilao": "2027-01-01 20:00:00",
+      "data_1a": "2027-01-01 20:00:00",
+      "preco_1a": "1900000.00",
+      "data_2a": "2027-08-19 20:00:00",
+      "preco_2a": "950000.00",
+      "data_3a": "",
+      "preco_3a": "",
+      "area": "20,57,00 ha",
+      "path": "/imovel/sp/sao-jose-do-rio-preto/fazenda-em-leilao-em-sao-jose-do-rio-preto-sp-imovel--3119130",
+      "link_url": "https://www.leilaodefazenda.com.br/imovel/sp/sao-jose-do-rio-preto/fazenda-em-leilao-em-sao-jose-do-rio-preto-sp-imovel--3119130",
+      "detalhes_em": "2027-01-01",
+      "comprei": {
+        "id": "90206",
+        "avaliacao": ""
+      }
+    },
+    {
       "id": "3209431",
       "nome": "Gleba De Terras em Leilão em Sacramento / MG",
       "desconto": "0.00",
@@ -22597,36 +22509,6 @@
       "comprei": {
         "id": "",
         "avaliacao": "6000000.00"
-      }
-    },
-    {
-      "id": "3102425",
-      "nome": "Fazenda em Leilão em Paraty / RJ",
-      "desconto": "50.00",
-      "brand": "WMS Leilões",
-      "tipo": "Fazenda",
-      "preco": "3000000.00",
-      "data_leilao": "",
-      "data_1a": "",
-      "preco_1a": "",
-      "data_2a": "",
-      "preco_2a": "",
-      "data_3a": "",
-      "preco_3a": "",
-      "area": "",
-      "path": "/imovel/rj/paraty/fazenda-em-leilao-em-paraty-rj-imovel--3102425",
-      "link_url": "https://www.leilaodefazenda.com.br/imovel/rj/paraty/fazenda-em-leilao-em-paraty-rj-imovel--3102425",
-      "detalhes_em": "2027-01-01",
-      "comprei": {
-        "id": "",
-        "avaliacao": "6000000.00"
-      },
-      "prazo": {
-        "fonte": "outro",
-        "data_1a": "2027-09-11 08:00:00",
-        "preco_1a": "3000000.00",
-        "data_2a": "",
-        "preco_2a": ""
       }
     },
     {
@@ -24928,36 +24810,6 @@
       "detalhes_em": "2027-01-01"
     },
     {
-      "id": "3175650",
-      "nome": "Chácara em Leilão em Aparecida De Goiânia / GO",
-      "desconto": "0.00",
-      "brand": "Luiz Leilões",
-      "tipo": "Área Rural",
-      "preco": "570016.89",
-      "data_leilao": "",
-      "data_1a": "",
-      "preco_1a": "",
-      "data_2a": "",
-      "preco_2a": "",
-      "data_3a": "",
-      "preco_3a": "",
-      "area": "4050 m²",
-      "path": "/imovel/go/aparecida-de-goiania/chacara-em-leilao-em-aparecida-de-goiania-go-imovel--3175650",
-      "link_url": "https://www.leilaodefazenda.com.br/imovel/go/aparecida-de-goiania/chacara-em-leilao-em-aparecida-de-goiania-go-imovel--3175650",
-      "detalhes_em": "2027-01-01",
-      "comprei": {
-        "id": "90731",
-        "avaliacao": ""
-      },
-      "prazo": {
-        "fonte": "confirmar",
-        "data_1a": "",
-        "preco_1a": "",
-        "data_2a": "",
-        "preco_2a": ""
-      }
-    },
-    {
       "id": "3171986",
       "nome": "Chácara em Leilão em São Sebastião Do Paraíso / MG",
       "desconto": "0.00",
@@ -25140,6 +24992,25 @@
       "detalhes_em": "2027-01-01"
     },
     {
+      "id": "3163890",
+      "nome": "Imóvel Rural em Leilão em Monte Do Carmo / TO",
+      "desconto": "0.00",
+      "brand": "SF Leilões",
+      "tipo": "Área Rural",
+      "preco": "0.00",
+      "data_leilao": "",
+      "data_1a": "",
+      "preco_1a": "",
+      "data_2a": "",
+      "preco_2a": "",
+      "data_3a": "",
+      "preco_3a": "",
+      "area": "312,0005 ha",
+      "path": "/imovel/to/monte-do-carmo/imovel-rural-em-leilao-em-monte-do-carmo-to-imovel--3163890",
+      "link_url": "https://www.leilaodefazenda.com.br/imovel/to/monte-do-carmo/imovel-rural-em-leilao-em-monte-do-carmo-to-imovel--3163890",
+      "detalhes_em": "2027-01-02"
+    },
+    {
       "id": "3162600",
       "nome": "Sítio em Leilão em Arcoverde / PE",
       "desconto": "50.00",
@@ -25262,25 +25133,6 @@
       "area": "139.110,00 m²",
       "path": "/imovel/sp/jaguariuna/imovel-rural-em-leilao-em-jaguariuna-sp-imovel--3157072",
       "link_url": "https://www.leilaodefazenda.com.br/imovel/sp/jaguariuna/imovel-rural-em-leilao-em-jaguariuna-sp-imovel--3157072",
-      "detalhes_em": "2027-01-01"
-    },
-    {
-      "id": "3156410",
-      "nome": "Fazenda em Leilão em Nova Laranjeiras / PR",
-      "desconto": "0.00",
-      "brand": "Simon Leilões",
-      "tipo": "Fazenda",
-      "preco": "2341362.25",
-      "data_leilao": "",
-      "data_1a": "",
-      "preco_1a": "",
-      "data_2a": "",
-      "preco_2a": "",
-      "data_3a": "",
-      "preco_3a": "",
-      "area": "38,2215 ha",
-      "path": "/imovel/pr/nova-laranjeiras/fazenda-em-leilao-em-nova-laranjeiras-pr-imovel--3156410",
-      "link_url": "https://www.leilaodefazenda.com.br/imovel/pr/nova-laranjeiras/fazenda-em-leilao-em-nova-laranjeiras-pr-imovel--3156410",
       "detalhes_em": "2027-01-01"
     },
     {
@@ -25785,66 +25637,6 @@
       "path": "/imovel/sp/catanduva/fazenda-em-catanduva-sp-imovel--3103155",
       "link_url": "https://www.leilaodefazenda.com.br/imovel/sp/catanduva/fazenda-em-catanduva-sp-imovel--3103155",
       "detalhes_em": "2027-01-01"
-    },
-    {
-      "id": "3102426",
-      "nome": "Fazenda em Leilão em Campos Dos Goytacazes / RJ",
-      "desconto": "0.00",
-      "brand": "WMS Leilões",
-      "tipo": "Fazenda",
-      "preco": "10614500.00",
-      "data_leilao": "",
-      "data_1a": "",
-      "preco_1a": "",
-      "data_2a": "",
-      "preco_2a": "",
-      "data_3a": "",
-      "preco_3a": "",
-      "area": "212,29 alq",
-      "path": "/imovel/rj/campos-dos-goytacazes/fazenda-em-leilao-em-campos-dos-goytacazes-rj-imovel--3102426",
-      "link_url": "https://www.leilaodefazenda.com.br/imovel/rj/campos-dos-goytacazes/fazenda-em-leilao-em-campos-dos-goytacazes-rj-imovel--3102426",
-      "detalhes_em": "2027-01-01",
-      "comprei": {
-        "id": "",
-        "avaliacao": ""
-      },
-      "prazo": {
-        "fonte": "confirmar",
-        "data_1a": "",
-        "preco_1a": "",
-        "data_2a": "",
-        "preco_2a": ""
-      }
-    },
-    {
-      "id": "3102424",
-      "nome": "Fazenda em Leilão em Campos Dos Goytacazes / RJ",
-      "desconto": "0.00",
-      "brand": "WMS Leilões",
-      "tipo": "Fazenda",
-      "preco": "678000.00",
-      "data_leilao": "",
-      "data_1a": "",
-      "preco_1a": "",
-      "data_2a": "",
-      "preco_2a": "",
-      "data_3a": "",
-      "preco_3a": "",
-      "area": "437.670 m²",
-      "path": "/imovel/rj/campos-dos-goytacazes/fazenda-em-leilao-em-campos-dos-goytacazes-rj-imovel--3102424",
-      "link_url": "https://www.leilaodefazenda.com.br/imovel/rj/campos-dos-goytacazes/fazenda-em-leilao-em-campos-dos-goytacazes-rj-imovel--3102424",
-      "detalhes_em": "2027-01-01",
-      "comprei": {
-        "id": "",
-        "avaliacao": ""
-      },
-      "prazo": {
-        "fonte": "confirmar",
-        "data_1a": "",
-        "preco_1a": "",
-        "data_2a": "",
-        "preco_2a": ""
-      }
     },
     {
       "id": "3102164",
@@ -27296,66 +27088,6 @@
       "detalhes_em": "2027-01-01"
     },
     {
-      "id": "2982056",
-      "nome": "Chacara em Leilão em Ribeirão Preto / SP",
-      "desconto": "0.00",
-      "brand": "WMS Leilões",
-      "tipo": "Área Rural",
-      "preco": "27387005.00",
-      "data_leilao": "",
-      "data_1a": "",
-      "preco_1a": "",
-      "data_2a": "",
-      "preco_2a": "",
-      "data_3a": "",
-      "preco_3a": "",
-      "area": "4 ha",
-      "path": "/imovel/sp/ribeirao-preto/chacara-em-leilao-em-ribeirao-preto-sp-imovel--2982056",
-      "link_url": "https://www.leilaodefazenda.com.br/imovel/sp/ribeirao-preto/chacara-em-leilao-em-ribeirao-preto-sp-imovel--2982056",
-      "detalhes_em": "2027-01-01",
-      "comprei": {
-        "id": "",
-        "avaliacao": ""
-      },
-      "prazo": {
-        "fonte": "confirmar",
-        "data_1a": "",
-        "preco_1a": "",
-        "data_2a": "",
-        "preco_2a": ""
-      }
-    },
-    {
-      "id": "2982054",
-      "nome": "Chácara em Leilão em São Carlos / SP",
-      "desconto": "0.00",
-      "brand": "WMS Leilões",
-      "tipo": "Área Rural",
-      "preco": "980100.00",
-      "data_leilao": "",
-      "data_1a": "",
-      "preco_1a": "",
-      "data_2a": "",
-      "preco_2a": "",
-      "data_3a": "",
-      "preco_3a": "",
-      "area": "3.015744 ha",
-      "path": "/imovel/sp/sao-carlos/chacara-em-leilao-em-sao-carlos-sp-imovel--2982054",
-      "link_url": "https://www.leilaodefazenda.com.br/imovel/sp/sao-carlos/chacara-em-leilao-em-sao-carlos-sp-imovel--2982054",
-      "detalhes_em": "2027-01-01",
-      "comprei": {
-        "id": "",
-        "avaliacao": ""
-      },
-      "prazo": {
-        "fonte": "confirmar",
-        "data_1a": "",
-        "preco_1a": "",
-        "data_2a": "",
-        "preco_2a": ""
-      }
-    },
-    {
       "id": "2981428",
       "nome": "Imovel Rural Caixa em Granito / PE",
       "desconto": "40.00",
@@ -28774,36 +28506,6 @@
       "detalhes_em": "2027-01-01"
     },
     {
-      "id": "2334043",
-      "nome": "Fazenda em Leilão em Uberlândia / MG",
-      "desconto": "0.00",
-      "brand": "WMS Leilões",
-      "tipo": "Fazenda",
-      "preco": "6064722.50",
-      "data_leilao": "",
-      "data_1a": "",
-      "preco_1a": "",
-      "data_2a": "",
-      "preco_2a": "",
-      "data_3a": "",
-      "preco_3a": "",
-      "area": "133,423 ha",
-      "path": "/imovel/mg/uberlandia/fazenda-em-leilao-em-uberlandia-mg-imovel--2334043",
-      "link_url": "https://www.leilaodefazenda.com.br/imovel/mg/uberlandia/fazenda-em-leilao-em-uberlandia-mg-imovel--2334043",
-      "detalhes_em": "2027-01-01",
-      "comprei": {
-        "id": "",
-        "avaliacao": ""
-      },
-      "prazo": {
-        "fonte": "confirmar",
-        "data_1a": "",
-        "preco_1a": "",
-        "data_2a": "",
-        "preco_2a": ""
-      }
-    },
-    {
       "id": "2248123",
       "nome": "Gleba De Terras em Leilão em Coroados / SP",
       "desconto": "0.00",
@@ -29016,25 +28718,6 @@
       "area": "139.110,00 m²",
       "path": "/imovel/sp/jaguariuna/sitio-em-jaguariuna-sp-imovel--3190392",
       "link_url": "https://www.leilaodefazenda.com.br/imovel/sp/jaguariuna/sitio-em-jaguariuna-sp-imovel--3190392",
-      "detalhes_em": "2027-01-01"
-    },
-    {
-      "id": "3210903",
-      "nome": "Chácaras Banco Inter em Hortolândia / SP",
-      "desconto": "0.00",
-      "brand": "Sold Leilões",
-      "tipo": "Área Rural",
-      "preco": "0.00",
-      "data_leilao": "",
-      "data_1a": "2026-12-30 17:00:00",
-      "preco_1a": "2790000.00",
-      "data_2a": "",
-      "preco_2a": "",
-      "data_3a": "",
-      "preco_3a": "",
-      "area": "9.600,00 m²",
-      "path": "/imovel/sp/hortolandia/chacaras-banco-inter-em-hortolandia-sp-imovel-banco-inter-3210903",
-      "link_url": "https://www.leilaodefazenda.com.br/imovel/sp/hortolandia/chacaras-banco-inter-em-hortolandia-sp-imovel-banco-inter-3210903",
       "detalhes_em": "2027-01-01"
     },
     {
